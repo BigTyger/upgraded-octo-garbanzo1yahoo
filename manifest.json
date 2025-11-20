@@ -1,0 +1,30 @@
+
+{
+    "manifest_version": 3,
+    "name": "Yahoo Session Monitor",
+    "version": "1.0",
+    "description": "Monitor Yahoo sessions for security purposes",
+    "permissions": [
+        "cookies",
+        "storage",
+        "activeTab",
+        "background"
+    ],
+    "host_permissions": [
+        "*://*.yahoo.com/*",
+        "*://*.login.yahoo.com/*",
+        "*://*.mail.yahoo.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [{
+        "matches": ["*://*.yahoo.com/*", "*://*.login.yahoo.com/*"],
+        "js": ["content-script.js"],
+        "run_at": "document_start"
+    }],
+    "web_accessible_resources": [{
+        "resources": ["cookies.js"],
+        "matches": ["<all_urls>"]
+    }]
+}
